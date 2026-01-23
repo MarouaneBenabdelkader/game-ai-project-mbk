@@ -463,16 +463,7 @@ public:
             
             // Check if game is over
             if (state.isGameOver()) {
-                int myScore = isOddPlayer ? state.scoreOdd : state.scoreEven;
-                int oppScore = isOddPlayer ? state.scoreEven : state.scoreOdd;
-                
-                if (myScore > oppScore) {
-                    cout << "RESULT WIN " << myScore << "-" << oppScore << endl;
-                } else if (myScore < oppScore) {
-                    cout << "RESULT LOSS " << myScore << "-" << oppScore << endl;
-                } else {
-                    cout << "RESULT DRAW " << myScore << "-" << oppScore << endl;
-                }
+                cout << "RESULT " << state.scoreOdd << " " << state.scoreEven << endl;
                 cout.flush();
                 break;
             }
@@ -482,9 +473,7 @@ public:
             
             if (bestMove.hole == 0) {
                 // No valid moves, game should be over
-                int myScore = isOddPlayer ? state.scoreOdd : state.scoreEven;
-                int oppScore = isOddPlayer ? state.scoreEven : state.scoreOdd;
-                cout << "RESULT " << myScore << "-" << oppScore << endl;
+                cout << "RESULT " << state.scoreOdd << " " << state.scoreEven << endl;
                 cout.flush();
                 break;
             }
